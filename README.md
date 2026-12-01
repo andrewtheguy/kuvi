@@ -68,5 +68,7 @@ npm run format:check  # report unformatted files without changing them
 ## Project Structure
 
 - `src/data.ts`: Contains the configuration for all projects, categories, and platforms displayed on the site. Update this file to add or modify entries.
-- `src/components`: Reusable UI components.
-- `src/pages`: Top-level page components.
+- `src/root.tsx`: the shared layout (navbar and footer).
+- `src/routes`: the home page and the platform pages (`/platform/web`, `/platform/standalone`).
+- `src/meta.ts`: every page's meta tags, canonical URL and schema.org JSON-LD, which lists the page's projects.
+- `public/robots.txt`: lets every crawler, search engines and named AI crawlers alike, index the whole site. The build adds `sitemap.xml` and `llms.txt`, the site and its projects summarized for language models from the prerendered pages.
