@@ -21,6 +21,7 @@ The central hub and landing page for [kuvi.dev](https://kuvi.dev). This applicat
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd kuvi
@@ -48,6 +49,17 @@ To create a production build:
 ```bash
 npm run build
 ```
+
+### Formatting
+
+Code is formatted with [Prettier](https://prettier.io):
+
+```bash
+npm run format        # rewrite files in place
+npm run format:check  # report unformatted files without changing them
+```
+
+`.github/workflows/format.yml` runs `npm run format:check` on every push to `main` and on pull requests. The site itself deploys through Cloudflare Pages, not GitHub Actions.
 
 ## Project Structure
 
