@@ -119,61 +119,61 @@ export default function PlatformView({ loaderData }: Route.ComponentProps) {
               {categoryProjects.map((project) => {
                 const FallbackIcon = categoryFallbackIcon[project.category];
                 return (
-                <div key={project.name} className="card">
-                  <div className="card-icon">
-                    {project.icon ? (
-                      <img src={project.icon} alt="" loading="lazy" />
-                    ) : (
-                      <FallbackIcon size={28} strokeWidth={1.5} aria-hidden />
-                    )}
-                  </div>
-                  {project.url ? (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-title"
-                    >
-                      <h2>{project.name}</h2>
-                    </a>
-                  ) : (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-title"
-                    >
-                      <h2>{project.name}</h2>
-                    </a>
-                  )}
-
-                  <p>{project.description}</p>
-
-                  <div className="card-links">
+                  <div key={project.name} className="card">
+                    <div className="card-icon">
+                      {project.icon ? (
+                        <img src={project.icon} alt="" loading="lazy" />
+                      ) : (
+                        <FallbackIcon size={28} strokeWidth={1.5} aria-hidden />
+                      )}
+                    </div>
                     {project.url ? (
                       <a
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link"
+                        className="card-title"
                       >
-                        {project.urlLabel ?? "Launch App"}
-                        <Globe size={16} style={{ marginLeft: "8px" }} />
+                        <h2>{project.name}</h2>
                       </a>
                     ) : (
-                      <span />
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="card-title"
+                      >
+                        <h2>{project.name}</h2>
+                      </a>
                     )}
 
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="github-link"
-                    >
-                      Source Code
-                    </a>
+                    <p>{project.description}</p>
+
+                    <div className="card-links">
+                      {project.url ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link"
+                        >
+                          {project.urlLabel ?? "Launch App"}
+                          <Globe size={16} style={{ marginLeft: "8px" }} />
+                        </a>
+                      ) : (
+                        <span />
+                      )}
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="github-link"
+                      >
+                        Source Code
+                      </a>
+                    </div>
                   </div>
-                </div>
                 );
               })}
             </div>
