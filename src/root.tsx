@@ -9,13 +9,7 @@ import {
 import type { Route } from "./+types/root";
 import indexStylesheet from "./index.css?url";
 import appStylesheet from "./App.css?url";
-import { SITE_URL } from "../site.config.mjs";
-
-const SITE_NAME = "kuvi.dev";
-const DEFAULT_TITLE = "kuvi.dev — open-source web apps and native utilities";
-const DEFAULT_DESCRIPTION =
-  "A collection of open source web apps and native utilities. Secure transfer, audio tooling, and productivity utilities.";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/kuvi.svg`;
+import { pageMeta } from "./meta";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: "/kuvi.svg" },
@@ -33,21 +27,14 @@ export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: appStylesheet },
 ];
 
-export const meta: Route.MetaFunction = () => [
-  { title: DEFAULT_TITLE },
-  { name: "description", content: DEFAULT_DESCRIPTION },
-  { property: "og:site_name", content: SITE_NAME },
-  { property: "og:type", content: "website" },
-  { property: "og:title", content: DEFAULT_TITLE },
-  { property: "og:description", content: DEFAULT_DESCRIPTION },
-  { property: "og:url", content: `${SITE_URL}/` },
-  { property: "og:image", content: DEFAULT_OG_IMAGE },
-  { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:title", content: DEFAULT_TITLE },
-  { name: "twitter:description", content: DEFAULT_DESCRIPTION },
-  { name: "twitter:image", content: DEFAULT_OG_IMAGE },
-  { tagName: "link", rel: "canonical", href: `${SITE_URL}/` },
-];
+// Used only by a page whose route has no meta of its own.
+export const meta: Route.MetaFunction = () =>
+  pageMeta({
+    path: "/",
+    title: "kuvi.dev — open-source web apps and native utilities",
+    description:
+      "A collection of open source web apps and native utilities. Secure transfer, audio tooling, and productivity utilities.",
+  });
 
 function navLinkClass(currentPath: string, target: string, exact = false) {
   const active = exact

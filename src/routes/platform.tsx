@@ -12,15 +12,13 @@ import {
   type PlatformId,
 } from "../data";
 import type { Route } from "./+types/platform";
-import { SITE_URL } from "../../site.config.mjs";
+import { pageMeta, SITE_NAME } from "../meta";
 
 const categoryFallbackIcon: Record<CategoryId, LucideIcon> = {
   transfer: ArrowRightLeft,
   audio: AudioLines,
   tools: Wrench,
 };
-
-const OG_IMAGE = `${SITE_URL}/kuvi.svg`;
 
 type PlatformCopy = {
   title: string;
@@ -67,21 +65,14 @@ export function loader({ params }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ data, params }) => {
   const copy = data?.copy ?? getPlatformCopy(params.type);
   if (!copy) {
-    return [{ title: "Not Found — kuvi.dev" }];
+    return [{ title: `Not Found — ${SITE_NAME}` }];
   }
-  const url = `${SITE_URL}/platform/${params.type}`;
-  return [
-    { title: copy.pageTitle },
-    { name: "description", content: copy.description },
-    { property: "og:title", content: copy.pageTitle },
-    { property: "og:description", content: copy.description },
-    { property: "og:url", content: url },
-    { property: "og:image", content: OG_IMAGE },
-    { name: "twitter:title", content: copy.pageTitle },
-    { name: "twitter:description", content: copy.description },
-    { name: "twitter:image", content: OG_IMAGE },
-    { tagName: "link", rel: "canonical", href: url },
-  ];
+  return pageMeta({
+    path: `/platform/${params.type}`,
+    title: copy.pageTitle,
+    description: copy.description,
+    platform: params.type as PlatformId,
+  });
 };
 
 export default function PlatformView({ loaderData }: Route.ComponentProps) {
