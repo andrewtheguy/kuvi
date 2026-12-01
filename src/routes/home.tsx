@@ -26,7 +26,8 @@ export default function Home() {
       <div className="hero">
         <h1 className="hero-title">kuvi.dev</h1>
         <p className="hero-tagline">
-          A collection of open source web apps and native utilities I actively use
+          A collection of open source web apps and native utilities I actively
+          use
         </p>
       </div>
 

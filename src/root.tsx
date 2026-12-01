@@ -20,7 +20,11 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/kuvi.svg`;
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: "/kuvi.svg" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+  {
+    rel: "preconnect",
+    href: "https://fonts.gstatic.com",
+    crossOrigin: "anonymous",
+  },
   {
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap",
@@ -46,7 +50,9 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 function navLinkClass(currentPath: string, target: string, exact = false) {
-  const active = exact ? currentPath === target : currentPath.startsWith(target);
+  const active = exact
+    ? currentPath === target
+    : currentPath.startsWith(target);
   return `nav-link${active ? " active" : ""}`;
 }
 
@@ -76,10 +82,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <a href="/" className={navLinkClass(pathname, "/", true)}>
                   Home
                 </a>
-                <a href="/platform/web" className={navLinkClass(pathname, "/platform/web")}>
+                <a
+                  href="/platform/web"
+                  className={navLinkClass(pathname, "/platform/web")}
+                >
                   Web Apps
                 </a>
-                <a href="/platform/standalone" className={navLinkClass(pathname, "/platform/standalone")}>
+                <a
+                  href="/platform/standalone"
+                  className={navLinkClass(pathname, "/platform/standalone")}
+                >
                   Standalone
                 </a>
               </nav>
