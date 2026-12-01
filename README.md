@@ -59,7 +59,11 @@ npm run format        # rewrite files in place
 npm run format:check  # report unformatted files without changing them
 ```
 
-`.github/workflows/format.yml` runs `npm run format:check` on every push to `main` and on pull requests. The site itself deploys through Cloudflare Pages, not GitHub Actions.
+`.github/workflows/format.yml` runs `npm run format:check` on every push to `main` and on pull requests.
+
+### Deployment
+
+`.github/workflows/pages.yml` builds the site on every push to `main` and publishes `build/client` to GitHub Pages.
 
 ## Project Structure
 
