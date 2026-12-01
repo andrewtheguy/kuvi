@@ -1,0 +1,21 @@
+<!-- The source of public/og-image.png, the 1200×630 card social sites show for a link to
+     kuvi.dev. Render it with: rsvg-convert scripts/og-image.svg -o public/og-image.png
+     (it uses the Inter font, which must be installed). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="-20%" r="120%">
+      <stop offset="0%" stop-color="#2b1055"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <linearGradient id="logo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#646cff"/>
+      <stop offset="100%" stop-color="#61dafb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="540" y="105" width="120" height="120" rx="22.5" fill="url(#logo)"/>
+  <text x="600" y="191" font-family="Inter Variable, Inter, sans-serif" font-size="60" font-weight="700" fill="#fff" text-anchor="middle">K</text>
+  <text x="600" y="355" font-family="Inter Variable, Inter, sans-serif" font-size="96" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="-2">kuvi.dev</text>
+  <text x="600" y="440" font-family="Inter Variable, Inter, sans-serif" font-size="38" fill="#b4b4b4" text-anchor="middle">Open-source web apps and native utilities</text>
+  <text x="600" y="500" font-family="Inter Variable, Inter, sans-serif" font-size="28" fill="#8a8a8a" text-anchor="middle">Secure transfer · Audio · Productivity</text>
+</svg>

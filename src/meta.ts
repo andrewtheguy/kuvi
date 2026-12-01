@@ -8,7 +8,10 @@ import {
 } from "./data";
 
 export const SITE_NAME = "kuvi.dev";
-const OG_IMAGE = `${SITE_URL}/kuvi.svg`;
+// A PNG, since X/Twitter and some other sites show no SVG; its source is scripts/og-image.svg.
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE_ALT =
+  "kuvi.dev: open-source web apps and native utilities for secure transfer, audio and productivity";
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 // schema.org's application categories closest to each of the site's categories.
@@ -108,10 +111,15 @@ export function pageMeta({
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: OG_IMAGE },
+    { property: "og:image:type", content: "image/png" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: OG_IMAGE_ALT },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: OG_IMAGE },
+    { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     { tagName: "link", rel: "canonical", href: url },
     {
       "script:ld+json": structuredData(path, title, description, platform),
