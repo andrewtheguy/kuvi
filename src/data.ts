@@ -64,7 +64,7 @@ export const projects: Project[] = [
   // Web Apps
   {
     name: "QR Secure Share",
-    url: "https://qrsecure.kuvi.dev",
+    url: "https://qrsecure.app/",
     description: "Offline file transfer and text generation via QR codes.",
     github: "https://github.com/andrewtheguy/qrcodesecureshare",
     category: "transfer",
