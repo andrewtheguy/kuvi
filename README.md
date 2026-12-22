@@ -72,3 +72,4 @@ Cloudflare serves `build/client` as Workers static assets, with no Worker script
 - `src/routes`: the home page and the platform pages (`/platform/web`, `/platform/standalone`).
 - `src/meta.ts`: every page's meta tags, canonical URL and schema.org JSON-LD, which lists the page's projects.
 - `public/robots.txt`: lets every crawler, search engines and named AI crawlers alike, index the whole site, and declares Content Signals allowing search, AI input and AI training. The build adds `sitemap.xml` and `llms.txt`, the site and its projects summarized for language models from the prerendered pages.
+- `public/_headers`: tells Cloudflare to send `llms.txt` as UTF-8; without it browsers garble the dashes.
