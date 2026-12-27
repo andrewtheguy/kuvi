@@ -118,7 +118,7 @@ export const projects: Project[] = [
     name: "S3 Player App",
     description:
       "SwiftUI iOS/macOS client for the S3 Player backend, with lock-screen Now Playing and background audio.",
-    github: "https://github.com/andrewtheguy/s3player-app",
+    github: "https://github.com/andrewtheguy/s3player-apple",
     category: "audio",
     platform: "standalone",
     icon: "/icons/s3-player-app.svg",
