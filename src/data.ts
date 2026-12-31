@@ -106,22 +106,22 @@ export const projects: Project[] = [
     platform: "standalone",
   },
   {
-    name: "S3 Player",
+    name: "OwnPlayer",
     description:
-      "Password-gated player for S3-hosted radio recordings, with resume playback and single-session takeover.",
-    github: "https://github.com/andrewtheguy/s3player",
+      "A self-hosted personal media player that works seamlessly across devices.",
+    github: "https://github.com/andrewtheguy/ownplayer",
     category: "audio",
     platform: "web",
-    icon: "/icons/s3-player.svg",
+    icon: "/icons/ownplayer.svg",
   },
   {
-    name: "S3 Player App",
+    name: "OwnPlayer App",
     description:
-      "SwiftUI iOS client for the S3 Player backend, with lock-screen Now Playing and background audio.",
-    github: "https://github.com/andrewtheguy/s3player-ios",
+      "SwiftUI iOS client for the OwnPlayer backend, with lock-screen Now Playing and background audio.",
+    github: "https://github.com/andrewtheguy/ownplayer-ios",
     category: "audio",
     platform: "standalone",
-    icon: "/icons/s3-player-app.svg",
+    icon: "/icons/ownplayer-app.svg",
   },
   {
     name: "File Organizer",
